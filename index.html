@@ -150,10 +150,20 @@ h2{font-size:clamp(21px,5.4vw,30px);font-weight:800;letter-spacing:-.3px;line-he
 /* --- app card + kinds --- */
 .kind{display:inline-block;font-size:10px;font-weight:700;color:var(--green);background:var(--soft);border:1px solid #D5E7DF;border-radius:999px;padding:3px 9px;margin-bottom:7px}
 .kind-soft{color:#7A5B18;background:#FBF3E2;border-color:#EBDCB8}
-.apppanel{aspect-ratio:16/10;background:linear-gradient(150deg,#0C5F4B 0%,#083F32 100%);display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.phone{width:74px;height:132px;border-radius:16px;border:2px solid rgba(255,255,255,.45);display:grid;place-items:center;position:relative;background:rgba(255,255,255,.06)}
-.phone::before{content:"";position:absolute;top:7px;width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.45)}
-.phone span{font-family:"Cairo",sans-serif;font-weight:800;color:#fff;font-size:17px}
+.apppanel{position:relative;aspect-ratio:16/10;background:radial-gradient(120% 90% at 82% 12%,#EAF4F0 0%,#DCEBE5 45%,#CFE2DB 100%);display:grid;place-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.apppanel::after{content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;border-radius:50%;background:rgba(12,95,75,.07)}
+.pmock{position:relative;width:126px;height:206px;background:#fff;border-radius:18px;box-shadow:0 10px 22px rgba(8,63,50,.20),0 1px 0 rgba(255,255,255,.9) inset;overflow:hidden;display:flex;flex-direction:column;z-index:1}
+.pm-top{background:linear-gradient(135deg,#0C5F4B,#0A5544);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 9px 7px}
+.pm-name{font-family:"Cairo",sans-serif;font-weight:800;font-size:10px;letter-spacing:.2px}
+.pm-av{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.32)}
+.pm-body{padding:6px 7px;display:flex;flex-direction:column;gap:4px;flex:1}
+.pm-row{display:flex;align-items:center;gap:5px;background:#F5F9F7;border:1px solid #E6EFEA;border-radius:7px;padding:4px 5px}
+.pm-ic{width:14px;height:14px;flex:0 0 14px;display:grid;place-items:center;border-radius:4px;background:#E1EFE9}
+.pm-ic svg{width:9px;height:9px;fill:none;stroke:#0C5F4B;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pm-lbl{font-family:"Cairo",sans-serif;font-size:7.5px;font-weight:600;color:#2A3A34;flex:1;text-align:right;white-space:nowrap}
+.pm-chev{font-size:9px;color:#9FB4AC;line-height:1}
+.pm-cta{margin:0 7px 7px;background:#0C5F4B;color:#fff;font-family:"Cairo",sans-serif;font-size:7px;font-weight:700;text-align:center;border-radius:6px;padding:4px 2px}
+.pm-tag{position:absolute;top:10px;right:10px;background:#FBF3E2;border:1px solid #EBDCB8;color:#7A5B18;font-family:"Cairo",sans-serif;font-size:9.5px;font-weight:700;border-radius:999px;padding:3px 9px;z-index:2}
 .go-2{display:inline-flex;margin-top:9px;margin-right:0;background:var(--soft);border:1px solid #D5E7DF;border-radius:999px;padding:5px 11px;font-size:11.5px;border-bottom:1px solid #D5E7DF}
 .go-muted{color:var(--muted);border-bottom-color:#E3DCD0;cursor:default}
 .for{font-size:10.5px;color:var(--muted);opacity:.8}
@@ -256,10 +266,20 @@ h2{font-size:clamp(21px,5.4vw,30px);font-weight:800;letter-spacing:-.3px;line-he
 
         <article class="card card-app">
           <div class="apppanel">
-            <div class="phone"><span>المستر</span></div>
+            <div class="pmock" role="img" aria-label="شكل تطبيق المستر">
+              <div class="pm-top"><span class="pm-name">المستر</span><span class="pm-av"></span></div>
+              <div class="pm-body">
+                <div class="pm-row"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.9-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.2"/><path d="M15.4 19c.3-2 1.4-3.4 3-3.6"/></svg></span><span class="pm-lbl">المجموعات</span><span class="pm-chev">‹</span></div>
+                <div class="pm-row"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M8.5 9.5l1.7 1.7 3.3-3.3"/><path d="M8.5 15.5h7"/></svg></span><span class="pm-lbl">الحضور والغياب</span><span class="pm-chev">‹</span></div>
+                <div class="pm-row"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11H4z"/><path d="M4 11h16"/><path d="M8 15h4"/></svg></span><span class="pm-lbl">المصاريف الشهرية</span><span class="pm-chev">‹</span></div>
+                <div class="pm-row"><span class="pm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V9"/><path d="M12 20V4"/><path d="M18 20v-7"/></svg></span><span class="pm-lbl">تقرير الشهر</span><span class="pm-chev">‹</span></div>
+              </div>
+              <div class="pm-cta">إرسال تذكير واتساب</div>
+            </div>
+            <span class="pm-tag">قيد التنفيذ</span>
           </div>
           <div class="card-body">
-            <span class="kind kind-soft">تطبيق أندرويد · قيد التنفيذ</span>
+            <span class="kind">تطبيق أندرويد</span>
             <h3>المستر — إدارة الدروس الخصوصية</h3>
             <p>تطبيق للمدرس: مجموعات، حضور، مصاريف شهرية، وتقرير شهري لكل طالب.</p>
             <span class="go go-muted">شغّال عليه دلوقتي</span>
