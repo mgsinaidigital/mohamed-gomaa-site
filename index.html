@@ -168,6 +168,26 @@ h2{font-size:clamp(21px,5.4vw,30px);font-weight:800;letter-spacing:-.3px;line-he
 .go-muted{color:var(--muted);border-bottom-color:#E3DCD0;cursor:default}
 .for{font-size:10.5px;color:var(--muted);opacity:.8}
 
+/* ---- apps page ---- */
+.apps{display:grid;gap:18px}
+.app{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.appband{position:relative;padding:20px 16px;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#EAF4F0 0%,#DCEBE5 100%);border-bottom:1px solid var(--line)}
+.appicon{width:56px;height:56px;flex:0 0 56px;border-radius:15px;background:linear-gradient(140deg,#0C5F4B,#0A5544);display:grid;place-items:center;box-shadow:0 6px 14px rgba(8,63,50,.22)}
+.appicon svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.appband-t{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.appband-t h2{font-size:17px;line-height:1.35;margin:0;font-weight:800;color:var(--ink)}
+.app-body{padding:15px 16px 18px}
+.app-body p{margin:0 0 11px;font-size:13.5px;line-height:1.8;color:#43524C}
+.app-body .who{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.app-body .who b{color:#2A3A34;font-weight:700}
+.appband-t .kind{margin-bottom:0}
+.applinks{display:flex;flex-wrap:wrap;gap:8px}
+.statusline{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#7A5B18;background:#FBF3E2;border:1px solid #EBDCB8;border-radius:999px;padding:6px 12px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;margin-bottom:16px}
+.back:hover{color:var(--green)}
+.more-link{display:inline-flex;align-items:center;gap:7px;margin-top:24px;font-size:13.5px;font-weight:700;color:var(--green);text-decoration:none;border-bottom:1px solid rgba(12,95,75,.3);padding-bottom:3px}
+.more-link:hover{border-bottom-color:var(--green)}
+
 </style>
 </head>
 <body>
@@ -220,7 +240,7 @@ h2{font-size:clamp(21px,5.4vw,30px);font-weight:800;letter-spacing:-.3px;line-he
   <section class="sec" id="work">
     <div class="wrap">
       <h2>من الشغل</h2>
-      <p class="sec-lede">مواقع وتطبيقات شغّالة دلوقتي — تقدر تفتحهم بنفسك.</p>
+      <p class="sec-lede">مواقع وتطبيقات حقيقية — اللي جاهز تقدر تفتحه بنفسك.</p>
 
       <div class="cards">
         <article class="card">
@@ -286,6 +306,8 @@ h2{font-size:clamp(21px,5.4vw,30px);font-weight:800;letter-spacing:-.3px;line-he
           </div>
         </article>
       </div>
+
+      <a class="more-link" href="apps.html">تطبيقاتي — شوفها كلها ←</a>
     </div>
   </section>
 
